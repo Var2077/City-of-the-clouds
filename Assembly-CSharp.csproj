@@ -54,11 +54,15 @@
   <ItemGroup>
     <Compile Include="Assets\BladeArt\Scripts\KneadingStation.cs" />
     <Compile Include="Assets\Low Poly Trim Sheet Asset Collection\DemoSceneAssets\DemoSceneScripts\DemoCameraMovement.cs" />
+    <Compile Include="Assets\BladeArt\Scripts\DoughCutting.cs" />
     <Compile Include="Assets\BladeArt\Scripts\DoughKneading.cs" />
     <Compile Include="Assets\TutorialInfo\Readme.cs" />
     <Compile Include="Assets\BladeArt\Scripts\IInteractable.cs" />
     <Compile Include="Assets\BladeArt\Scripts\PlayerInteraction.cs" />
     <Compile Include="Assets\BladeArt\Scripts\PlayerMovement.cs" />
+    <Compile Include="Assets\BladeArt\Scripts\DeliveryBoard.cs" />
+    <Compile Include="Assets\BladeArt\Scripts\HouseDeliveryTarget.cs" />
+    <Compile Include="Assets\BladeArt\Scripts\DoughCuttingStation.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />

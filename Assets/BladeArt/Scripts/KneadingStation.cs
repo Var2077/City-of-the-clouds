@@ -10,7 +10,7 @@ public class KneadingStation : MonoBehaviour, IInteractable
     public PlayerInteraction playerInteraction;
     public string GetInteractionPrompt()
     {
-        return "Press E to knead dough";
+        return "Press E to begin kneading dough";
     }
     public void Interact()
     {
