@@ -20,6 +20,9 @@ public class DoughCutting : MonoBehaviour
     public TMP_Text progressText;
     public TMP_Text shapeProgressText;
 
+    [Header("Tutorial")]
+    public TutorialManager tutorialManager;
+
     private bool cuttingFinished = false;
     private bool shapingFinished = false;
 
@@ -86,5 +89,10 @@ public class DoughCutting : MonoBehaviour
         instructionsText.text = "Perfect, Dough preparation complete!";
         shapeButton.interactable = false;
         Debug.Log("DOUGH CUTTING AND SHAPING COMPLETE!");
+
+        if (tutorialManager != null)
+        {
+            tutorialManager.CompleteStep(3);
+        }
     }
 }

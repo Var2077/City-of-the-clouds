@@ -22,6 +22,9 @@ public class BakingMinigame : MonoBehaviour
     public PlayerMovement playerMovement;
     public PlayerInteraction playerInteraction;
 
+    [Header("Tutorial")]
+    public TutorialManager tutorialManager;
+
     void Start()
     {
         bakingPanel.SetActive(false);
@@ -29,7 +32,7 @@ public class BakingMinigame : MonoBehaviour
     }
     void Update()
     {
-        if (!isBaking)
+        if (!isBaking && !bakingComplete)
         return;
 
         if (!bakingComplete)
@@ -42,14 +45,18 @@ public class BakingMinigame : MonoBehaviour
 
             bakingProgress.value = progress;
             progressText.text = Mathf.RoundToInt(progress * 100) + "%";
+
             if (progress >= 1f)
             {
                 FinishBaking();
             }
         }
-        else if (Input.GetKeyDown(KeyCode.Space))
+        else
         {
-            CollectBread();
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+                CollectBread();
+            }
         }
     }
     public void OpenMinigame()
@@ -95,5 +102,10 @@ public class BakingMinigame : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+
+        if (tutorialManager != null)
+        {
+            tutorialManager.CompleteStep(4);
+        }
     }
 }

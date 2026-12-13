@@ -18,6 +18,9 @@ public class DeliveryBoard : MonoBehaviour
     public TMP_Text deliveredCounterText;
     public TMP_Text deliveryListText;
 
+    [Header("Tutorial")]
+    public TutorialManager tutorialManager;
+
     [Header("Available Houses")]
     public List<HouseDeliveryTarget> selectedHouses = new List<HouseDeliveryTarget>();
 
@@ -87,6 +90,11 @@ public class DeliveryBoard : MonoBehaviour
 
         breadAvailable = amountToSelect;
         breadDelivered = 0;
+
+        if (tutorialManager != null)
+        {
+            tutorialManager.HideTutorial();
+        }
 
         UpdateDeliveryUI();
 

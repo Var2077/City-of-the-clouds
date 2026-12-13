@@ -14,6 +14,9 @@ public class DoughKneading : MonoBehaviour
     public TMP_Text progressText;
     public TMP_Text instructionsText;
 
+    [Header("Tutorial")]
+    public TutorialManager tutorialManager;
+
     private bool minigameFinished = false;
 
     void Start()
@@ -59,5 +62,10 @@ public class DoughKneading : MonoBehaviour
         instructionsText.text = "Excellent! Your dough is ready!";
         kneadButton.interactable = false;
         Debug.Log("Dough kneading complte");
+
+        if (tutorialManager != null)
+        {
+            tutorialManager.CompleteStep(2);
+        }
     }
 }
