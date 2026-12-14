@@ -61,8 +61,10 @@
     <Compile Include="Assets\TutorialInfo\Readme.cs" />
     <Compile Include="Assets\BladeArt\Scripts\IInteractable.cs" />
     <Compile Include="Assets\BladeArt\Scripts\TutorialBeamController.cs" />
+    <Compile Include="Assets\Script\PlayerRollingAudio.cs" />
     <Compile Include="Assets\BladeArt\Scripts\BakingMinigame.cs" />
     <Compile Include="Assets\BladeArt\Scripts\TutorialAreaTrigger.cs" />
+    <Compile Include="Assets\Script\GameAudioManager.cs" />
     <Compile Include="Assets\BladeArt\Scripts\PlayerInteraction.cs" />
     <Compile Include="Assets\BladeArt\Scripts\PlayerMovement.cs" />
     <Compile Include="Assets\BladeArt\Scripts\DeliveryBoard.cs" />

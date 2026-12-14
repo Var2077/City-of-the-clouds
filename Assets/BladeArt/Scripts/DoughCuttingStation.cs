@@ -16,6 +16,11 @@ public class DoughCuttingStation : MonoBehaviour, IInteractable
 
     public void Interact()
     {
+        if (GameAudioManager.Instance != null)
+        {
+            GameAudioManager.Instance.PlayInteraction();
+        }
+        
         OpenMinigame();
     }
     public void OpenMinigame()

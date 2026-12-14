@@ -18,6 +18,13 @@ public class DeliveryBoard : MonoBehaviour
     public TMP_Text deliveredCounterText;
     public TMP_Text deliveryListText;
 
+    [Header("Gold System")]
+    public int gold = 0;
+    public int rewardPerSet = 25;
+    public TMP_Text goldCounterText;
+
+    private bool rewardPaidThisSet = false;
+
     [Header("Tutorial")]
     public TutorialManager tutorialManager;
 
@@ -40,6 +47,8 @@ public class DeliveryBoard : MonoBehaviour
         {
             deliveryStatusPanel.SetActive(false);
         }
+
+        UpdateGoldUI();
     }
 
     void Update()
@@ -90,6 +99,7 @@ public class DeliveryBoard : MonoBehaviour
 
         breadAvailable = amountToSelect;
         breadDelivered = 0;
+        rewardPaidThisSet = false;
 
         if (tutorialManager != null)
         {
@@ -138,6 +148,14 @@ public class DeliveryBoard : MonoBehaviour
         breadDelivered++;
 
         UpdateDeliveryUI();
+
+        if (breadDelivered >= selectedHouses.Count && !rewardPaidThisSet && selectedHouses.Count > 0)
+        {
+            gold += rewardPerSet;
+            rewardPaidThisSet = true;
+
+            UpdateGoldUI();
+        }
     }
     public void ResetDeliveries()
     {
@@ -153,6 +171,14 @@ public class DeliveryBoard : MonoBehaviour
         if (deliveryStatusPanel != null)
         {
             deliveryStatusPanel.SetActive(false);
+        }
+    }
+
+    void UpdateGoldUI()
+    {
+        if (goldCounterText != null)
+        {
+            goldCounterText.text = gold + " Gold";
         }
     }
 }

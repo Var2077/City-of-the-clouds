@@ -11,10 +11,7 @@ public class TutorialAreaTrigger : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             tutorialManager.CompleteStep(stepToComplete);
-            if (tutorialBeamController != null)
-            {
-                tutorialBeamController.HideBeam();
-            }
+            
             gameObject.SetActive(false);
         }
     }

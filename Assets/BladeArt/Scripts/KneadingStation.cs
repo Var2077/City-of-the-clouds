@@ -14,6 +14,10 @@ public class KneadingStation : MonoBehaviour, IInteractable
     }
     public void Interact()
     {
+        if (GameAudioManager.Instance != null)
+        {
+            GameAudioManager.Instance.PlayInteraction();
+        }
         OpenMinigame();
     }
 

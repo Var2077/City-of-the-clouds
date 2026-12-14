@@ -4,6 +4,7 @@ using TMPro;
 public class TutorialManager : MonoBehaviour
 {
     public TMP_Text tutorialText;
+    public TutorialBeamController beamController;
     public GameObject tutorialPanel;
     private int currentStep = 0;
     private bool tutorialFinished = false;
@@ -26,6 +27,10 @@ public class TutorialManager : MonoBehaviour
     void Start()
     {
         ShowCurrentStep();
+        if (beamController != null)
+        {
+            beamController.ShowTarget(currentStep);
+        }
     }
     public void CompleteStep(int completedStep)
     {
@@ -42,6 +47,10 @@ public class TutorialManager : MonoBehaviour
             tutorialFinished = true;
         }
         ShowCurrentStep();
+        if (beamController != null)
+        {
+            beamController.ShowTarget(currentStep);
+        }
     }
     
     void ShowCurrentStep()
@@ -52,5 +61,9 @@ public class TutorialManager : MonoBehaviour
     public void HideTutorial()
     {
         tutorialPanel.SetActive(false);
+        if (beamController != null)
+        {
+            beamController.HideBeam();
+        }
     }
 }

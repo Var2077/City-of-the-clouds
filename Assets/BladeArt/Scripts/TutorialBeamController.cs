@@ -4,20 +4,26 @@ public class TutorialBeamController : MonoBehaviour
 {
     [Header("Beam Settings")]
     public GameObject tutorialBeam;
-    public Transform bakeryTarget;
+    public Transform[] targets;
 
     public float height = 4f;
     void Start()
     {
-        tutorialBeam.SetActive(true);
-        UpdateBeamPosition();
+        ShowTarget(0);
     }
 
-    void UpdateBeamPosition()
+    public void ShowTarget(int targetIndex)
     {
-        tutorialBeam.transform.position = bakeryTarget.position + Vector3.up * height;
-    }
+        if (targetIndex <0 || targetIndex >= targets.Length)
+        return;
 
+        if (targets[targetIndex] == null)
+        return;
+
+        tutorialBeam.transform.position = targets[targetIndex].position + Vector3.up * height;
+
+        tutorialBeam.SetActive(true);
+    }
     public void HideBeam()
     {
         tutorialBeam.SetActive(false);

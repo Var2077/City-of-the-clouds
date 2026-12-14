@@ -9,6 +9,10 @@ public class BakingStation : MonoBehaviour, IInteractable
     }
     public void Interact()
     {
+        if (GameAudioManager.Instance != null)
+        {
+            GameAudioManager.Instance.PlayInteraction();
+        }
         if (bakingMinigame != null)
         {
             bakingMinigame.OpenMinigame();
