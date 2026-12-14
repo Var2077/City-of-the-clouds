@@ -40,6 +40,11 @@ public class TutorialManager : MonoBehaviour
         if (completedStep != currentStep)
         return;
 
+        if (GameAudioManager.Instance != null)
+        {
+            GameAudioManager.Instance.PlayTutorialDing();
+        }
+
         currentStep++;
         if (currentStep >= tutorialSteps.Length - 1)
         {

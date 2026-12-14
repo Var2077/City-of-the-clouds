@@ -28,10 +28,26 @@ public class DeliveryBoard : MonoBehaviour
     [Header("Tutorial")]
     public TutorialManager tutorialManager;
 
+    [Header("Minigame References")]
+    public DoughKneading doughKneading;
+    public DoughCutting doughCutting;
+    public BakingMinigame bakingMinigame;
+
     [Header("Available Houses")]
     public List<HouseDeliveryTarget> selectedHouses = new List<HouseDeliveryTarget>();
 
     private bool deliveriesStarted = false;
+
+    [Header("Bread Production")]
+    public bool kneadingComplete = false;
+    public bool cuttingComplete = false;
+    public bool bakingComplete = false;
+
+    public bool IsBreadReady()
+    {
+        return kneadingComplete && cuttingComplete && bakingComplete;
+    }
+
     private bool playerNearby = false;
     private int breadAvailable = 0;
     private int breadDelivered = 0;
@@ -50,7 +66,6 @@ public class DeliveryBoard : MonoBehaviour
 
         UpdateGoldUI();
     }
-
     void Update()
     {
         if (player == null)
@@ -61,11 +76,23 @@ public class DeliveryBoard : MonoBehaviour
            transform.position 
         );
         playerNearby = distance <= interactionDistance;
+        
         if (deliveryPrompt != null)
         {
             deliveryPrompt.gameObject.SetActive(
                 playerNearby && !deliveriesStarted
             );
+            if (playerNearby && !deliveriesStarted)
+            {
+                if (IsBreadReady())
+                {
+                    deliveryPrompt.text = "Press F to start deliveries";
+                }
+                else
+                {
+                    deliveryPrompt.text = "Make bread first";
+                }
+            }
         }
 
         if (playerNearby && !deliveriesStarted && Input.GetKeyDown(KeyCode.F))
@@ -73,9 +100,12 @@ public class DeliveryBoard : MonoBehaviour
             StartDeliveries();
         }
     }
-
     void StartDeliveries()
     {
+        if (!IsBreadReady())
+        {
+            return;
+        }
         HouseDeliveryTarget[] allHouses = FindObjectsByType<HouseDeliveryTarget>(
             FindObjectsSortMode.None);
         
@@ -118,6 +148,18 @@ public class DeliveryBoard : MonoBehaviour
             deliveryPrompt.gameObject.SetActive(false);
         }
     }
+    public void CompleteKneading()
+    {
+        kneadingComplete = true;
+    }
+    public void CompleteCutting()
+    {
+        cuttingComplete = true;
+    }
+    public void CompleteBaking()
+    {
+        bakingComplete = true;
+    }
 
     void UpdateDeliveryUI()
     {
@@ -155,6 +197,11 @@ public class DeliveryBoard : MonoBehaviour
             rewardPaidThisSet = true;
 
             UpdateGoldUI();
+
+            if (GameAudioManager.Instance != null)
+            {
+                GameAudioManager.Instance.PlayDeliveryComplete();
+            }
         }
     }
     public void ResetDeliveries()
@@ -166,6 +213,22 @@ public class DeliveryBoard : MonoBehaviour
 
         selectedHouses.Clear();
 
+        kneadingComplete = false;
+        cuttingComplete = false;
+        bakingComplete = false;
+
+        if (doughKneading != null)
+        {
+            doughKneading.ResetKneading();
+        }
+        if (doughCutting != null)
+        {
+            doughCutting.ResetCutting();
+        }
+        if (bakingMinigame != null)
+        {
+            bakingMinigame.ResetBaking();
+        }
         UpdateDeliveryUI();
 
         if (deliveryStatusPanel != null)

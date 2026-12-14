@@ -25,6 +25,9 @@ public class BakingMinigame : MonoBehaviour
     [Header("Tutorial")]
     public TutorialManager tutorialManager;
 
+    [Header("Delivery System")]
+    public DeliveryBoard deliveryBoard;
+
     void Start()
     {
         bakingPanel.SetActive(false);
@@ -64,6 +67,12 @@ public class BakingMinigame : MonoBehaviour
         bakingPanel.SetActive(true);
         bakingTimer = 0f;
         isBaking = true;
+
+        if (GameAudioManager.Instance != null)
+        {
+            GameAudioManager.Instance.StartOvenSound();
+        }
+
         bakingComplete = false;
         bakingProgress.value = 0f;
         progressText.text = "0%";
@@ -82,6 +91,10 @@ public class BakingMinigame : MonoBehaviour
 
     void FinishBaking()
     {
+        if (GameAudioManager.Instance != null)
+        {
+            GameAudioManager.Instance.StopOvenSound();
+        }
         isBaking = false;
         bakingComplete = true;
         instructionsText.text = "Your bread is ready!";
@@ -102,10 +115,31 @@ public class BakingMinigame : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        if (deliveryBoard != null)
+        {
+            deliveryBoard.CompleteBaking();
+        }
 
         if (tutorialManager != null)
         {
             tutorialManager.CompleteStep(4);
+        }
+    }
+
+    public void ResetBaking()
+    {
+        bakingTimer = 0f;
+        isBaking = false;
+        bakingComplete = false;
+
+        bakingProgress.value = 0f;
+        progressText.text = "0%";
+        instructionsText.text = "Your bread is baking...";
+        collectText.gameObject.SetActive(false);
+
+        if (GameAudioManager.Instance != null)
+        {
+            GameAudioManager.Instance.StopOvenSound();
         }
     }
 }

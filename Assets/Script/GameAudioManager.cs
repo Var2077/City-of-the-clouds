@@ -11,6 +11,7 @@ public class GameAudioManager : MonoBehaviour
     [Header("Sound Effects")]
     public AudioClip interactionSound;
     public AudioClip pageFlipSound;
+    public AudioClip deliveryCompleteSound;
     public AudioClip kneadingSound;
     public AudioClip cuttingSound;
     public AudioClip shapingSound;
@@ -28,6 +29,10 @@ public class GameAudioManager : MonoBehaviour
     public void PlayPageFlip()
     {
         soundEffectsSource.PlayOneShot(pageFlipSound);
+    }
+    public void PlayDeliveryComplete()
+    {
+        soundEffectsSource.PlayOneShot(deliveryCompleteSound);
     }
     public void PlayKneading()
     {

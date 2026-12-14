@@ -17,6 +17,9 @@ public class DoughKneading : MonoBehaviour
     [Header("Tutorial")]
     public TutorialManager tutorialManager;
 
+    [Header("Delivery System")]
+    public DeliveryBoard deliveryBoard;
+
     private bool minigameFinished = false;
 
     void Start()
@@ -41,6 +44,10 @@ public class DoughKneading : MonoBehaviour
         return;
 
         currentClicks++;
+        if (currentClicks == 1 && GameAudioManager.Instance != null)
+        {
+            GameAudioManager.Instance.PlayKneading();
+        }
 
         float progress = (float)currentClicks / clicksRequired * 100f;
 
@@ -61,11 +68,24 @@ public class DoughKneading : MonoBehaviour
         progressText.text = "Kneading: 100%";
         instructionsText.text = "Excellent! Your dough is ready!";
         kneadButton.interactable = false;
-        Debug.Log("Dough kneading complte");
+        if (deliveryBoard != null)
+        {
+            deliveryBoard.CompleteKneading();
+        }
 
         if (tutorialManager != null)
         {
             tutorialManager.CompleteStep(2);
         }
+    }
+    public void ResetKneading()
+    {
+        currentClicks = 0;
+        minigameFinished = false;
+        progressBar.value = 0;
+        progressText.text = "Kneading: 0%";
+        instructionsText.text = "Click the dough repeatedly to knead it!";
+
+        kneadButton.interactable = true;
     }
 }

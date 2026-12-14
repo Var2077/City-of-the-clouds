@@ -23,6 +23,9 @@ public class DoughCutting : MonoBehaviour
     [Header("Tutorial")]
     public TutorialManager tutorialManager;
 
+    [Header("Delivery system")]
+    public DeliveryBoard deliveryBoard;
+
     private bool cuttingFinished = false;
     private bool shapingFinished = false;
 
@@ -53,6 +56,7 @@ public class DoughCutting : MonoBehaviour
 
         piecesCut++;
 
+
         progressText.text = "Pieces cut: " + piecesCut + "/" + piecesRequired;
         if (piecesCut >= piecesRequired)
         {
@@ -75,6 +79,11 @@ public class DoughCutting : MonoBehaviour
         return;
 
         piecesShaped++;
+        
+        if (GameAudioManager.Instance != null)
+        {
+            GameAudioManager.Instance.PlayShaping();
+        }
         shapeProgressText.text = "Pieces shaped: " + piecesShaped + "/" + piecesToShape;
 
         if (piecesShaped >= piecesToShape)
@@ -88,11 +97,30 @@ public class DoughCutting : MonoBehaviour
         shapingFinished = true;
         instructionsText.text = "Perfect, Dough preparation complete!";
         shapeButton.interactable = false;
-        Debug.Log("DOUGH CUTTING AND SHAPING COMPLETE!");
+        if (deliveryBoard != null)
+        {
+            deliveryBoard.CompleteCutting();
+        }
 
         if (tutorialManager != null)
         {
             tutorialManager.CompleteStep(3);
         }
+    }
+    public void ResetCutting()
+    {
+        piecesCut = 0;
+        piecesShaped = 0;
+        cuttingFinished = false;
+        shapingFinished = false;
+        doughButton.gameObject.SetActive(true);
+        shapeButton.gameObject.SetActive(false);
+
+        doughButton.interactable = true;
+        shapeButton.interactable = true;
+
+        instructionsText.text = "Click the dough 5 times to cut it into pieces!";
+        progressText.text = "Pieces cut: 0/" + piecesRequired;
+        shapeProgressText.text = "Pieces shaped: 0/" + piecesToShape;
     }
 }
