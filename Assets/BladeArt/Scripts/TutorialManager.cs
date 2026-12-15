@@ -21,7 +21,7 @@ public class TutorialManager : MonoBehaviour
 
         "Almost done, bake some bread in the oven",
 
-        "Good job, Now head over to the delivery board and check today's deliveries. remember to follow the yellow beam,thats the tutorial,Enjoy!"
+        "Head over to the delivery board to check today's deliveries.Remember to follow the yellow beam,tutorial done,Enjoy!"
     };
 
     void Start()
